@@ -41,47 +41,100 @@
   </nav>
 </header>
 
-<form id="form1" runat="server" onsubmit="return true;">
-  <div class="form-row">
-    <div class="form-group">
-      <label>First name</label>
-      <input id="fntxt" name="fntxt" type="text" placeholder="Jordan" required>
-    </div>
-    <div class="form-group">
-      <label>Last name</label>
-      <input id="lntxt" name="lntxt" type="text" placeholder="Reyes" required>
-    </div>
-  </div>
-  <div class="form-group">
-    <label>Email address</label>
-    <input id="emltxt" name="emltxt" type="email" placeholder="you@example.com" required>
-  </div>
-  <div class="form-group">
-    <label>Phone number</label>
-    <input id="phntxt" name="phntxt" type="tel" placeholder="(555) 123-4567" required>
-  </div>
-  <div class="form-row">
-    <div class="form-group">
-      <label>Password</label>
-      <input id="pwdtxt" name="pwdtxt" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
-    </div>
-    <div class="form-group">
-      <label>Confirm password</label>
-      <input id="cpwdtxt" name="cpwdtxt" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
-    </div>
-  </div>
-  <div class="form-check">
-    <input type="checkbox" required> I agree to the Terms of Service and Privacy Policy
-  </div>
-  <asp:Button ID="btnRegister" runat="server" Text="Create account" CssClass="btn btn-brass btn-block" OnClick="create_account" />
-</form>
+<div class="auth-wrap">
+  <div class="auth-card reveal" style="max-width:520px;">
+    <span class="eyebrow">NEW ACCOUNT</span>
+    <h1 style="margin-top:18px;">Create account.</h1>
+    <p class="sub">Join CARBON and start booking premium vehicles.</p>
+
+    <form id="form1" runat="server">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="txtnm" name="txtnm" type="text" placeholder="e.g. Alex Morgan" required>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="ddlgender" name="ddlgender" required>
+          <option value="">-- Select Gender --</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="txtemail" name="txtemail" type="email" placeholder="you@example.com" required>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input id="txtpwd" name="txtpwd" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+      </div>
+
+      <!-- City -->
+      <div class="form-group">
+        <label>City</label>
+        <select id="ddlcity" name="ddlcity" required>
+          <option value="">-- Select City --</option>
+          <option value="New York">New York</option>
+          <option value="Los Angeles">Los Angeles</option>
+          <option value="Chicago">Chicago</option>
+          <option value="Houston">Houston</option>
+          <option value="Phoenix">Phoenix</option>
+          <option value="Philadelphia">Philadelphia</option>
+          <option value="San Antonio">San Antonio</option>
+          <option value="San Diego">San Diego</option>
+          <option value="Dallas">Dallas</option>
+          <option value="San Jose">San Jose</option>
+        </select>
+      </div>
+
+      <!-- Mobile -->
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input id="txtmobile" name="txtmobile" type="tel" placeholder="(555) 123-4567" required>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>Address</label>
+        <input id="txtaddress" name="txtaddress" type="text" placeholder="Street, ZIP" required>
+      </div>
+
+      <!-- Image (optional) -->
+      <div class="form-group">
+        <label>Profile Photo <span style="color:var(--muted);font-size:11px;">(optional)</span></label>
+        <asp:FileUpload ID="flpimg" runat="server" CssClass="form-file-input" />
+      </div>
+
+      <div class="form-check">
+        <label style="display:flex;align-items:center;gap:9px;">
+          <input type="checkbox" required> I agree to the Terms of Service and Privacy Policy
+        </label>
+      </div>
+
+      <asp:Button ID="btnRegister" runat="server" Text="Create account"
+        CssClass="btn btn-brass btn-block" OnClick="create_account" />
+
+      <asp:Label ID="lblMsg" runat="server" Visible="false"
+        Style="display:block;margin-top:14px;padding:10px 14px;border-radius:8px;
+               background:rgba(201,162,75,0.1);color:var(--ivory);font-size:13px;
+               border:1px solid rgba(201,162,75,0.35);" />
+
+    </form>
 
     <div class="divider-or">OR SIGN UP WITH</div>
     <div class="social-row">
       <button class="social-btn">Google</button>
       <button class="social-btn">Apple</button>
     </div>
-
     <div class="form-foot">Already have an account? <a href="login.aspx">Sign in</a></div>
   </div>
 </div>
@@ -97,4 +150,3 @@
 <script src="main.js"></script>
 </body>
 </html>
-

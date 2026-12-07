@@ -15,27 +15,31 @@
 
 <header>
   <nav>
-    <a href="index.html" class="logo"><span class="dot"></span>CARBON</a>
+    <a href="index.aspx" class="logo"><span class="dot"></span>CARBON</a>
     <div class="navlinks">
-      <a href="index.html">Home</a>
+      <a href="index.aspx">Home</a>
       <div class="dropdown">
         <button class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">Explore <span class="caret">&#9662;</span></button>
         <div class="dropdown-menu">
-          <a href="index.html">Home <span class="tag">01</span></a>
-          <a href="about.html">About Us <span class="tag">02</span></a>
-          <a href="cars.html">Car Section <span class="tag">03</span></a>
+          <a href="index.aspx">Home <span class="tag">01</span></a>
+          <a href="about.aspx">About Us <span class="tag">02</span></a>
+          <a href="cars.aspx">Car Section <span class="tag">03</span></a>
           <div class="divider"></div>
           <a href="login.aspx">Login <span class="tag">04</span></a>
           <a href="register.aspx">Registration <span class="tag">05</span></a>
-          <a href="booking.html">Book a Car <span class="tag">06</span></a>
+          <a href="booking.aspx">Book a Car <span class="tag">06</span></a>
+                <a href="admin_deshboard.aspx" class="btn btn-brass" id="btnadmin">Admin</a>
+
         </div>
       </div>
-      <a href="cars.html">Fleet</a>
-      <a href="about.html">About us</a>
+      <a href="cars.aspx">Fleet</a>
+      <a href="about.aspx">About us</a>
     </div>
     <div class="navcta">
       <a href="register.aspx" class="btn btn-ghost">Create account</a>
-      <a href="booking.html" class="btn btn-brass">Book now</a>
+      <a href="booking.aspx" class="btn btn-brass">Book now</a>
+                <a href="admin_deshboard.aspx" class="btn btn-brass" id="btnadmin">Admin</a>
+
       <button class="menu-btn" aria-label="Menu">&#9776;</button>
     </div>
   </nav>
@@ -48,18 +52,44 @@
     <p class="sub">Sign in to manage your bookings and keep renting keyless.</p>
     <form id="form1" runat="server">
       <div class="form-group">
-        <label>Email address</label>
-        <input id="emltxt" name="emltxt" type="email" placeholder="you@example.com" required>
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input id="pwdtxt" name="pwdtxt" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
-      </div>
+    <label>Email address</label>
+
+    <asp:TextBox
+        ID="emltxt"
+        runat="server"
+        TextMode="Email"
+        CssClass="form-control"
+        placeholder="you@example.com">
+    </asp:TextBox>
+</div>
+      
+        <div class="form-group">
+    <label>Password</label>
+
+    <asp:TextBox
+        ID="pwdtxt"
+        runat="server"
+        TextMode="Password"
+        CssClass="form-control"
+        placeholder="Enter password">
+    </asp:TextBox>
+</div>
       <div class="form-check">
         <label style="display:flex;align-items:center;gap:9px;"><input type="checkbox"> Keep me signed in</label>
         <a href="#" style="margin-left:auto;color:var(--brass-hi);">Forgot password?</a>
       </div>
-      <asp:Button ID="btnLogin" runat="server" Text="Sign in" CssClass="btn btn-brass btn-block" OnClick="btnLogin_Click" />
+        <asp:Button
+    ID="btnLogin"
+    runat="server"
+    Text="Sign in"
+    CssClass="btn btn-brass btn-block"
+    OnClick="btnLogin_Click" />
+
+<asp:Label
+    ID="Label1"
+    runat="server"
+    ForeColor="Red">
+</asp:Label>
       <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
     </form>
     <div class="divider-or">OR CONTINUE WITH</div>
